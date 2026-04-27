@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Audio Analytics</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-titles">
+                <h1>Spotify Track Analytics</h1>
+                <p>Interactive multi-view dashboard</p>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Target Class (Filter)</label>
+                    <select id="filter-target">
+                        <option value="all">All Tracks</option>
+                        <option value="1">Hits (1)</option>
+                        <option value="0">Non-Hits (0)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>X-Axis Feature (Encode)</label>
+                    <select id="encode-x">
+                        <option value="energy">Energy</option>
+                        <option value="valence">Valence</option>
+                        <option value="danceability">Danceability</option>
+                        <option value="acousticness">Acousticness</option>
+                    </select>
+                </div>
+                <div class="control-group buttons">
+                    <button id="btn-sort" class="btn primary">Sort Bars (Reconfigure)</button>
+                    <button id="btn-abstract" class="btn secondary">Toggle Key/Artist (Abstract)</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <div class="card scatter-card">
+                <div class="card-header">
+                    <h2>Track Distribution</h2>
+                    <span class="badge">Brush to Connect</span>
+                </div>
+                <div id="scatter-container" class="chart"></div>
+            </div>
+
+            <div class="card bar-card">
+                <div class="card-header">
+                    <h2 id="bar-title">Avg Tempo by Artist</h2>
+                </div>
+                <div id="bar-container" class="chart"></div>
+            </div>
+
+            <div class="card donut-card">
+                <div class="card-header">
+                    <h2>Track Mode (Major/Minor)</h2>
+                    <span class="badge">Click slice to Filter</span>
+                </div>
+                <div id="donut-container" class="chart"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

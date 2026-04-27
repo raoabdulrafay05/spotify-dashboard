@@ -1,0 +1,196 @@
+:root {
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    
+    /* Clean Chart Colors */
+    --color-primary: #3b82f6; /* Blue */
+    --color-secondary: #10b981; /* Emerald */
+    --color-accent: #f43f5e; /* Rose */
+    --color-highlight: #f59e0b; /* Amber */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Header & Controls --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.header-titles h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.header-titles p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+    background: var(--bg-card);
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group.buttons {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: var(--bg-body);
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn.primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn.primary:hover { background: #2563eb; }
+
+.btn.secondary {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+}
+
+.btn.secondary:hover { background: var(--bg-body); }
+
+/* --- Dashboard Grid --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 400px 350px;
+    gap: 20px;
+}
+
+.scatter-card {
+    grid-column: 1 / -1; /* Spans full width on top */
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.badge {
+    background: #e0e7ff;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.chart {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+}
+
+/* --- D3 Styling --- */
+svg { width: 100%; height: 100%; overflow: visible; }
+.domain, .tick line { stroke: var(--border); }
+.tick text { fill: var(--text-muted); font-size: 11px; }
+.axis-label { fill: var(--text-muted); font-weight: 600; font-size: 12px; }
+
+/* Scatter points */
+circle { transition: stroke 0.2s, r 0.2s; cursor: pointer; }
+circle.selected { stroke: #000 !important; stroke-width: 2px !important; r: 6 !important; }
+
+/* Pie slices */
+.arc path { stroke: #fff; stroke-width: 2px; cursor: pointer; transition: opacity 0.2s; }
+.arc path:hover { opacity: 0.8; }
+
+/* Brush */
+.brush .selection { fill: var(--color-primary); fill-opacity: 0.15; stroke: var(--color-primary); }
+
+/* --- Tooltip --- */
+.tooltip {
+    position: absolute;
+    opacity: 0;
+    background: rgba(15, 23, 42, 0.95);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    pointer-events: none;
+    font-size: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: translateY(10px);
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 100;
+}
+.tooltip strong { color: var(--color-highlight); font-size: 14px; display: block; margin-bottom: 4px;}
